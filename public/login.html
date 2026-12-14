@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicia sesión · MurciaGram</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/acceso.css">
+  <script type="module" src="js/formulario.js"></script>
+</head>
+<body>
+  <header>
+    <a class="marca" href="index.html"><span>M</span>MurciaGram</a>
+    <a href="index.html">← Galería</a>
+  </header>
+  <main>
+    <figure>
+      <img src="assets/img/cieza-desktop.jpg" alt="Frutales en flor en Cieza">
+      <figcaption>Cieza · Floración del Segura</figcaption>
+    </figure>
+    <section>
+      <h1>Inicia sesión</h1>
+      <p class="ayuda">Práctica de clase · Usa solo datos ficticios.</p>
+      <p id="mensaje" role="alert"></p>
+      <form method="post" id="login">
+      <label>Correo electrónico
+        <input name="correo" type="email" autocomplete="username" required placeholder="nombre@ejemplo.com">
+      </label>
+      <div class="clave">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" autocomplete="current-password" type="password" required minlength="8" placeholder="Mínimo 8 caracteres">
+        <button type="button" aria-label="Mostrar contraseña" aria-controls="clave">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/>
+            <path class="tachado" d="M3 3L21 21"/>
+          </svg>
+        </button>
+      </div>
+        <button type="submit" disabled>Entrar</button>
+      </form>
+      <p id="alternativa">¿Primera visita? <a href="registro.html">Crea una cuenta</a></p>
+      <button id="salir" hidden>Cerrar sesión</button>
+    </section>
+  </main>
+</body>
+</html>

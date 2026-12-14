@@ -1,0 +1,65 @@
+/* Reutilizamos la cabecera y la marca de la galería. */
+body { display: block; background: #f3f3f3; }
+header { background: white; }
+main {
+  display: grid;
+  width: min(94%, 520px);
+  margin: 4vh auto;
+  padding: 0;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px #0001;
+  overflow: hidden;
+}
+figure { display: none; }
+section { padding: clamp(24px, 4vw, 40px); min-inline-size: 0; }
+h1 { margin-bottom: 8px; font-size: clamp(28px, 3vw, 36px); }
+p, details, label { font-size: 14px; line-height: 1.45; }
+.ayuda, details, input::placeholder { color: #616161; }
+.ayuda { margin: 0 0 24px; }
+form, .fila { display: grid; gap: 16px; }
+label { display: block; font-weight: bold; min-inline-size: 0; }
+input, button { font: inherit; font-size: 16px; }
+input {
+  display: block;
+  width: 100%;
+  min-inline-size: 0;
+  margin-top: 8px;
+  padding: 12px;
+  height: 46px;
+  background: white;
+  border: 1px solid #999;
+  border-radius: 12px;
+  font-weight: normal;
+}
+button, summary { cursor: pointer; }
+button { min-height: 44px; border: 0; border-radius: 32px; background: #e60023; color: white; font-weight: bold; }
+button:hover { background: #ad001a; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #2376dc; outline-offset: 2px; }
+input[aria-invalid=true] { border: 2px solid #ad001a; }
+#mensaje { color: #ad001a; font-weight: bold; }
+#mensaje:empty { display: none; }
+#mensaje.exito { color: #16613d; }
+#alternativa { text-align: center; margin: 20px 0 0; }
+section a { text-decoration: underline; font-weight: bold; }
+#salir { padding: 0 24px; }
+.clave { position: relative; }
+.clave input { padding-right: 48px; }
+.clave button { position: absolute; bottom: 1px; right: 2px; width: 44px; color: #141414; background: transparent; }
+.clave button:hover { background: #eee; }
+input[type=password] + button .tachado { display: none; }
+.aviso { display: flex; align-items: center; gap: 8px; }
+.aviso input { width: 20px; height: 20px; margin: 0; accent-color: #e60023; flex-shrink: 0; }
+[hidden] { display: none; }
+@media (width >= 600px) {
+  .fila { grid-template-columns: 1fr 1fr; }
+}
+@media (width > 800px) {
+  main { width: min(94%, 960px); grid-template-columns: 44% 56%; }
+  figure { display: block; }
+  figure img { position: absolute; inset: 0; height: 100%; }
+  figcaption { position: absolute; bottom: 0; width: 100%; padding: 55px 24px 24px; color: white; background: linear-gradient(transparent,#000b); }
+}

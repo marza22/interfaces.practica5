@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Descubre el patrimonio histórico, natural y gastronómico de la Región de Murcia en MurciaGram.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="MurciaGram">
+<meta property="og:description" content="Descubre los municipios de la Región de Murcia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marza22.github.io/interfaces.practica4/">
+<meta property="og:image" content="https://marza22.github.io/interfaces.practica4/assets/img/cieza-desktop.jpg">
+<meta property="og:image:alt" content="Frutales en flor en Cieza">
+<title>MurciaGram · 12 municipios de la Región de Murcia</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body id="inicio">
+  <header>
+    <a class="marca" href="index.html"><span>M</span>MurciaGram</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Explorar</a>
+      <label class="filtro"><input type="checkbox" id="guardados"> Mis favoritos</label>
+      <a class="cuenta" href="login.html" aria-label="Iniciar sesión o registrarse" title="Mi cuenta">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 7 0 0 1 16 0v2"/>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- El índice lateral se muestra en escritorio. -->
+  <aside>
+    <nav aria-label="Municipios">
+      <h2>Municipios</h2>
+      <a href="#aguilas">Águilas</a>
+      <a href="#calasparra">Calasparra</a>
+      <a href="#caravaca">Caravaca de la Cruz</a>
+      <a href="#cartagena">Cartagena</a>
+      <a href="#cieza">Cieza</a>
+      <a href="#jumilla">Jumilla</a>
+      <a href="#lorca">Lorca</a>
+      <a href="#mazarron">Mazarrón</a>
+      <a href="#moratalla">Moratalla</a>
+      <a href="#mula">Mula</a>
+      <a href="#murcia">Murcia</a>
+      <a href="#san-pedro">San Pedro del Pinatar</a>
+    </nav>
+  </aside>
+
+  <main id="galeria">
+    <h1>Explora la Región de Murcia</h1>
+    <p class="vacio">Aún no tienes favoritos. Desmarca «Mis favoritos» y pulsa el corazón de una foto.</p>
+    <section class="galeria" aria-label="Galería de municipios">
+      <!-- La casilla conserva el favorito mientras la página sigue abierta. -->
+      <article class="tarjeta" id="cartagena" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/cartagena-mobile.jpg">
+            <img src="assets/img/cartagena-desktop.jpg" alt="Fachada de mármol y cúpulas del Ayuntamiento de Cartagena" loading="eager">
+          </picture>
+          <figcaption class="overlay">
+            <p>Desde el puerto, cruza la plaza del Ayuntamiento y sigue la calle Mayor hasta las fachadas modernistas.</p>
+            <input class="favorito" type="checkbox" id="like-cartagena" aria-label="Me gusta Cartagena">
+            <label for="like-cartagena" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.cartagena.es/" target="_blank" rel="noopener" aria-label="Web municipal de Cartagena" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Cartagena</h2>
+        <p>Palacio Consistorial</p>
+      </article>
+
+      <article class="tarjeta" id="murcia" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/murcia-mobile.jpg">
+            <img src="assets/img/murcia-desktop.jpg" alt="Puente de piedra sobre el Segura en Murcia" loading="eager">
+          </picture>
+          <figcaption class="overlay">
+            <p>Cruza el puente viejo hacia el barrio del Carmen y prueba un pastel de carne murciano por el camino.</p>
+            <input class="favorito" type="checkbox" id="like-murcia" aria-label="Me gusta Murcia">
+            <label for="like-murcia" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://web.murcia.es/" target="_blank" rel="noopener" aria-label="Web municipal de Murcia" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Murcia</h2>
+        <p>Puente de los Peligros</p>
+      </article>
+
+      <article class="tarjeta" id="lorca" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/lorca-mobile.jpg">
+            <img src="assets/img/lorca-desktop.jpg" alt="Vista de Lorca desde las laderas del castillo" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>Desde la fortaleza se distinguen los barrios altos y la vega del Guadalentín.</p>
+            <input class="favorito" type="checkbox" id="like-lorca" aria-label="Me gusta Lorca">
+            <label for="like-lorca" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://lorca.es/" target="_blank" rel="noopener" aria-label="Web municipal de Lorca" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Lorca</h2>
+        <p>Fortaleza del Sol</p>
+      </article>
+
+      <article class="tarjeta" id="cieza" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/cieza-mobile.jpg">
+            <img src="assets/img/cieza-desktop.jpg" alt="Hileras de frutales en flor entre montañas en Cieza" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>A finales del invierno, los melocotoneros tiñen de rosa la vega de Cieza.</p>
+            <input class="favorito" type="checkbox" id="like-cieza" aria-label="Me gusta Cieza">
+            <label for="like-cieza" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.cieza.es/" target="_blank" rel="noopener" aria-label="Web municipal de Cieza" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Cieza</h2>
+        <p>Floración del Segura</p>
+      </article>
+
+      <article class="tarjeta" id="aguilas" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/aguilas-mobile.jpg">
+            <img src="assets/img/aguilas-desktop.jpg" alt="Isla del Fraile frente a la costa de Águilas con un velero" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>Desde la playa Amarilla se ve el estrecho canal que separa la isla de la costa.</p>
+            <input class="favorito" type="checkbox" id="like-aguilas" aria-label="Me gusta Águilas">
+            <label for="like-aguilas" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.ayuntamientodeaguilas.org/" target="_blank" rel="noopener" aria-label="Web municipal de Águilas" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Águilas</h2>
+        <p>Isla del Fraile</p>
+      </article>
+
+      <article class="tarjeta" id="mazarron" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/mazarron-mobile.jpg">
+            <img src="assets/img/mazarron-desktop.jpg" alt="Vista de la bahía de Percheles y su playa de arena" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>En la costa de Mazarrón, las palmeras de Percheles llegan hasta la arena.</p>
+            <input class="favorito" type="checkbox" id="like-mazarron" aria-label="Me gusta Mazarrón">
+            <label for="like-mazarron" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.mazarron.es/" target="_blank" rel="noopener" aria-label="Web municipal de Mazarrón" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Mazarrón</h2>
+        <p>Playa de Percheles</p>
+      </article>
+
+      <article class="tarjeta" id="caravaca" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/caravaca-mobile.jpg">
+            <img src="assets/img/caravaca-desktop.jpg" alt="Basílica de la Vera Cruz dentro del recinto amurallado" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>Sube desde el casco antiguo hasta la basílica para ver su portada de mármol rojo.</p>
+            <input class="favorito" type="checkbox" id="like-caravaca" aria-label="Me gusta Caravaca de la Cruz">
+            <label for="like-caravaca" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.caravaca.org/" target="_blank" rel="noopener" aria-label="Web municipal de Caravaca de la Cruz" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Caravaca de la Cruz</h2>
+        <p>Santuario de la Vera Cruz</p>
+      </article>
+
+      <article class="tarjeta" id="jumilla" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/jumilla-mobile.jpg">
+            <img src="assets/img/jumilla-desktop.jpg" alt="Torre del homenaje de Jumilla bajo un cielo con nubes" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>Desde el castillo se divisan las tierras del Altiplano, conocidas por sus vinos de monastrell.</p>
+            <input class="favorito" type="checkbox" id="like-jumilla" aria-label="Me gusta Jumilla">
+            <label for="like-jumilla" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://jumilla.org/" target="_blank" rel="noopener" aria-label="Web municipal de Jumilla" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Jumilla</h2>
+        <p>Castillo de Jumilla</p>
+      </article>
+
+      <article class="tarjeta" id="calasparra" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/calasparra-mobile.jpg">
+            <img src="assets/img/calasparra-desktop.jpg" alt="Tejados de Calasparra vistos desde el castillo" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>Después de recorrer el casco antiguo, prueba un arroz de Calasparra con conejo y caracoles.</p>
+            <input class="favorito" type="checkbox" id="like-calasparra" aria-label="Me gusta Calasparra">
+            <label for="like-calasparra" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.calasparra.org/" target="_blank" rel="noopener" aria-label="Web municipal de Calasparra" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Calasparra</h2>
+        <p>Mirador del castillo</p>
+      </article>
+
+      <article class="tarjeta" id="moratalla" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/moratalla-mobile.jpg">
+            <img src="assets/img/moratalla-desktop.jpg" alt="Torre de piedra del castillo de Moratalla" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>Las calles empinadas del casco antiguo conducen a la torre del homenaje.</p>
+            <input class="favorito" type="checkbox" id="like-moratalla" aria-label="Me gusta Moratalla">
+            <label for="like-moratalla" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://moratalla.es/" target="_blank" rel="noopener" aria-label="Web municipal de Moratalla" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Moratalla</h2>
+        <p>Castillo medieval</p>
+      </article>
+
+      <article class="tarjeta" id="san-pedro" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/san-pedro-mobile.jpg">
+            <img src="assets/img/san-pedro-desktop.jpg" alt="Nubes reflejadas en las charcas de las salinas de San Pedro" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>Recorre los senderos entre estanques para observar flamencos y otras aves acuáticas.</p>
+            <input class="favorito" type="checkbox" id="like-san-pedro" aria-label="Me gusta San Pedro del Pinatar">
+            <label for="like-san-pedro" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.sanpedrodelpinatar.es/" target="_blank" rel="noopener" aria-label="Web municipal de San Pedro del Pinatar" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>San Pedro del Pinatar</h2>
+        <p>Parque de las Salinas</p>
+      </article>
+
+      <article class="tarjeta" id="mula" tabindex="0">
+        <figure>
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/mula-mobile.jpg">
+            <img src="assets/img/mula-desktop.jpg" alt="Campanario y tejados de Mula con la sierra al fondo" loading="lazy">
+          </picture>
+          <figcaption class="overlay">
+            <p>En la Noche de los Tambores, la plaza del Ayuntamiento se llena de tamboristas a medianoche.</p>
+            <input class="favorito" type="checkbox" id="like-mula" aria-label="Me gusta Mula">
+            <label for="like-mula" class="corazon" title="Me gusta"><span aria-hidden="true">♡</span></label>
+            <a class="enlace" href="https://www.mula.es/" target="_blank" rel="noopener" aria-label="Web municipal de Mula" title="Web del municipio">↗</a>
+          </figcaption>
+        </figure>
+        <h2>Mula</h2>
+        <p>Casco histórico</p>
+      </article>
+
+    </section>
+  </main>
+  <footer>MurciaGram · Región de Murcia <a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>

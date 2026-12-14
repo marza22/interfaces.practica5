@@ -1,0 +1,154 @@
+/* Base para móvil */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px Arial, sans-serif; color: #141414; background: white; }
+a { color: inherit; text-decoration: none; }
+header, header nav, .marca, .filtro { display: flex; align-items: center; gap: 10px; }
+header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px 5%;
+  border-bottom: 1px solid #eee;
+}
+.marca { font-size: 23px; font-weight: bold; color: #e60023; letter-spacing: -1px; }
+.marca span {
+  display: grid;
+  place-items: center;
+  background: #e60023;
+  color: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font: bold italic 28px Georgia, serif;
+}
+header nav { font-weight: bold; font-size: 15px; }
+header nav a, .filtro { padding: 13px 17px; border-radius: 30px; cursor: pointer; }
+header nav a { background: #111; color: white; }
+.filtro { background: #f3f3f3; }
+.filtro input { margin: 0; width: 17px; height: 17px; accent-color: #e60023; }
+.filtro:hover, aside a:hover { background: #e9e9e9; }
+.filtro:has(:checked) { background: #ffe4e9; color: #ad001a; }
+aside { display: none; }
+main { padding: 24px 5%; min-inline-size: 0; }
+h1 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -1px; margin: 0 0 24px; }
+.galeria { display: flex; flex-direction: column; gap: 20px; }
+.tarjeta {
+  border: 1px solid #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px #0000000e;
+  scroll-margin: 20px;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+}
+figure { position: relative; margin: 0; background: #eee; }
+picture, img { display: block; width: 100%; }
+img { aspect-ratio: 1.15; min-height: 225px; object-fit: cover; }
+.tarjeta h2 { margin: 14px 16px 4px; font-size: 18px; letter-spacing: -.4px; }
+.tarjeta > p { margin: 0 16px 16px; font-size: 14px; color: #616161; }
+.tarjeta:hover, .tarjeta:focus-within {
+  transform: scale(1.015);
+  box-shadow: 0 6px 20px #0002;
+}
+.tarjeta:target { border-color: #e60023; }
+
+/* La capa ocupa únicamente la foto. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 14px;
+  background: linear-gradient(#0003, #0002 25%, #000e);
+  color: white;
+  opacity: 0;
+  transition: opacity .25s cubic-bezier(.2,.8,.2,1);
+}
+.overlay p {
+  position: absolute;
+  inset: auto 16px 16px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.tarjeta:hover .overlay, .tarjeta:focus-within .overlay { opacity: 1; }
+.favorito { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.corazon, .enlace {
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #111;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  cursor: pointer;
+}
+.corazon:hover, .enlace:hover, .favorito:checked + .corazon { background: #e60023; color: white; }
+.favorito:checked + .corazon span { display: none; }
+.favorito:checked + .corazon::after { content: "♥"; }
+.favorito:focus-visible + .corazon, a:focus-visible, .tarjeta:focus-visible {
+  outline: 3px solid #2376dc;
+  outline-offset: -3px;
+}
+
+/* La marca sigue visible cuando el puntero sale de la tarjeta. */
+.tarjeta:has(:checked) h2::after { content: " ♥"; color: #e60023; }
+.vacio, body:has(#guardados:checked) .tarjeta:not(:has(:checked)) { display: none; }
+body:has(#guardados:checked):not(:has(.favorito:checked)) .vacio { display: block; }
+/* Clase reservada para reordenar con JavaScript en la siguiente unidad. */
+.tarjeta.destacada { order: -1; }
+footer { padding: 25px; text-align: center; border-top: 1px solid #eee; font-size: 14px; }
+footer a { display: inline-block; padding: 10px; font-weight: bold; }
+
+/* Tableta */
+@media (width >= 600px) and (width <= 800px) {
+  .galeria { display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Escritorio con índice fijo en ancho y galería fluida */
+@media (width > 800px) {
+  body {
+    display: grid;
+    grid-template-columns: 208px 1fr;
+    grid-template-areas: "cabecera cabecera" "lateral principal" "pie pie";
+  }
+  header { grid-area: cabecera; padding: 16px 26px; }
+  aside { display: block; grid-area: lateral; padding: 26px 14px; border-right: 1px solid #eee; }
+  aside nav { position: sticky; top: 16px; max-height: 95vh; overflow: auto; }
+  aside h2 { font-size: 17px; margin: 10px 12px 18px; }
+  aside a { display: block; padding: 11px 12px; border-radius: 12px; font-size: 15px; }
+  main { grid-area: principal; padding: 30px; }
+  footer { grid-area: pie; }
+  .galeria { flex-direction: row; flex-wrap: wrap; }
+  .tarjeta { flex: 1 1 max(245px, 22%); min-inline-size: 0; }
+  img { height: clamp(235px, 19vw, 360px); }
+  .tarjeta:nth-child(3n+1) { flex-grow: 1.6; }
+}
+
+/* En pantallas táctiles basta tocar la foto para mostrar sus controles. */
+@media (hover: none) {
+  .tarjeta:not(:focus-within):not(:hover) .overlay { pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta, .overlay { transition: none; }
+}
+
+/* Impresión sin menús ni botones */
+@media print {
+  body { display: block; background: white; color: black; font-size: 11pt; }
+  aside, header nav, .corazon, .enlace, .favorito, footer a { display: none; }
+  .galeria { display: block; }
+  .tarjeta { break-inside: avoid; box-shadow: none; margin-bottom: 12pt; }
+  .overlay, .overlay p { position: static; display: block; opacity: 1; color: black; background: white; }
+  img { height: 140pt; object-fit: contain; }
+  .marca, .marca span, .tarjeta > p { color: black; background: white; }
+}
+
+/* Acceso a la cuenta desde la galería */
+header nav .cuenta { display: grid; place-items: center; padding: 11px; background: #e60023; }
+@media (width < 600px) {
+  header { position: relative; }
+  header nav { width: 100%; }
+  header nav .cuenta { position: absolute; top: 14px; right: 5%; }
+}

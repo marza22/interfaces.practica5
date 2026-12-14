@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function propietario(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function texto(valor, limite) {
+      return valor is string && valor.size() <= limite && valor.matches('.*[^\\s].*');
+    }
+    match /usuarios/{uid} {
+      allow get: if propietario(uid);
+      // Solo admitimos los campos del perfil. El correo pertenece a Authentication.
+      allow create: if propietario(uid)
+        && request.resource.data.keys().hasOnly(['nombre','apellidos','direccion','anio','alta'])
+        && texto(request.resource.data.nombre, 60)
+        && texto(request.resource.data.apellidos, 100)
+        && texto(request.resource.data.direccion, 180)
+        && request.resource.data.anio is int
+        && request.resource.data.anio >= 1900
+        && request.resource.data.anio <= request.time.year()
+        && request.resource.data.alta == request.time;
+
+      match /accesos/{id} {
+        allow get, list: if propietario(uid);
+        allow create: if propietario(uid)
+          && existsAfter(/databases/$(database)/documents/usuarios/$(uid))
+          && request.resource.data.keys().hasOnly(['fecha'])
+          && request.resource.data.fecha == request.time;
+      }
+    }
+  }
+}
